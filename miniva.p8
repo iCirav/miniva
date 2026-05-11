@@ -3,20 +3,27 @@ version 16
 __lua__
 
 function _init()
-    p = {x = 30, y = 30}
+    player = {x = 30, y = 30}
+    orbit = {angle=0, dist=16, spr=2}
 end
 
 function _update()
-    if btn(1) then p.x += 1 end
-    if btn(0) then p.x -= 1 end
-    if btn(4) then p.y -= 1 end
-    --if btn(2) then p.y -= 1 end
+    if btn(0) then player.x -= 1 end --left
+    if btn(1) then player.x += 1 end --right
+    if btn(2) then player.y -= 1 end --up
+    if btn(3) then player.y += 1 end --down
 
-
+    -- update orbit angle
+    orbit.angle += 0.02 --speed of orbit
+    -- calculate orbit position
+    orbit.x = player.x + cos(orbit.angle) * orbit.dist
+    orbit.y = player.y + sin(orbit.angle) * orbit.dist
+    
 end
 
 function _draw()
     cls()
-    circ(p.x,p.y,4,5)
-    
+    circ(player.x,player.y,4,5) -- draw player
+    circ(orbit.x,orbit.y,2,7) -- draw orbiting object
+
 end
